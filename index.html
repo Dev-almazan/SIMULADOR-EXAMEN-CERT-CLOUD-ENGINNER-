@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <meta name="description" content="Guía interactiva y simulador de práctica para Google Cloud Associate Cloud Engineer 2026." />
+  <title>ACE 2026 | Guía + Simulador</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <div class="logo">GCP</div>
+    <div>
+      <strong>Associate Cloud Engineer 2026</strong>
+      <small>Guía interactiva + simulador</small>
+    </div>
+  </div>
+  <nav>
+    <button data-view="guia" class="nav-btn active">Guía</button>
+    <button data-view="quiz" class="nav-btn">Simulador</button>
+    <button data-view="glosario" class="nav-btn">Glosario</button>
+  </nav>
+</header>
+
+<main class="container">
+  <section id="guia" class="view active">
+    <div class="hero">
+      <div>
+        <span class="pill">Google Cloud ACE · 2026</span>
+        <h1>Guía de preparación para el examen</h1>
+        <p>Estudia por dominio, identifica decisiones de arquitectura y practica con preguntas de escenario.</p>
+      </div>
+      <div class="exam-card">
+        <div><b>2 horas</b><span>duración</span></div>
+        <div><b>50–60</b><span>preguntas</span></div>
+        <div><b>4</b><span>dominios</span></div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <b>Actualización 2026:</b> la guía estándar v4.0 vigente en inglés desde el 30 de junio distribuye el examen aproximadamente en
+      <strong>23% / 30% / 27% / 20%</strong>. Esta app usa esa ponderación.
+    </div>
+
+    <div class="progress-wrap">
+      <div class="progress-head">
+        <span>Progreso de estudio</span><strong id="studyPercent">0%</strong>
+      </div>
+      <div class="progress"><div id="studyBar"></div></div>
+    </div>
+
+    <div id="studySections"></div>
+
+    <section class="study-panel">
+      <h2>Reglas mentales para responder escenarios</h2>
+      <div class="rules-grid">
+        <article><b>1. Clasifica primero</b><p>¿El problema es cómputo, datos, red, observabilidad o IAM?</p></article>
+        <article><b>2. Menor privilegio</b><p>Prefiere roles predefinidos específicos y credenciales de corta duración.</p></article>
+        <article><b>3. Servicio administrado</b><p>Si cumple el requisito, evita operar infraestructura innecesaria.</p></article>
+        <article><b>4. Regional vs global</b><p>VPC es global; subnets son regionales. Verifica alcance antes de elegir.</p></article>
+        <article><b>5. Alta disponibilidad</b><p>Distingue zonal, regional y multi-región según RTO/RPO y alcance.</p></article>
+        <article><b>6. Costo vs rendimiento</b><p>Spot, clases de Storage y Network Service Tiers suelen aparecer como distractores.</p></article>
+      </div>
+    </section>
+
+    <section class="study-panel">
+      <h2>Comandos que debes reconocer</h2>
+      <div class="code-grid">
+        <pre><code>gcloud projects list
+gcloud config set project PROJECT_ID
+gcloud services enable SERVICE
+gcloud compute instances list</code></pre>
+        <pre><code>gcloud compute ssh VM_NAME
+gcloud container clusters get-credentials CLUSTER
+kubectl get pods
+kubectl get services</code></pre>
+        <pre><code>gcloud storage cp FILE gs://BUCKET/
+gcloud logging read 'resource.type="gce_instance"'
+gcloud auth application-default login
+gcloud iam service-accounts list</code></pre>
+      </div>
+    </section>
+  </section>
+
+  <section id="quiz" class="view">
+    <div class="quiz-header">
+      <div>
+        <span class="pill">Simulador</span>
+        <h1>Examen de práctica</h1>
+        <p>Selecciona el número de preguntas. El banco mezcla conceptos directos y escenarios.</p>
+      </div>
+      <div class="quiz-config">
+        <label>Cantidad
+          <select id="questionCount">
+            <option value="10">10</option>
+            <option value="25" selected>25</option>
+            <option value="40">40</option>
+            <option value="50">50</option>
+          </select>
+        </label>
+        <button id="startQuiz" class="primary">Iniciar examen</button>
+      </div>
+    </div>
+
+    <div id="quizIntro" class="empty-state">
+      <h3>Listo para empezar</h3>
+      <p>Las preguntas se aleatorizan en cada intento. No verás las respuestas correctas hasta enviar el examen.</p>
+    </div>
+
+    <div id="quizPanel" class="hidden">
+      <div class="quiz-status">
+        <span id="questionCounter"></span>
+        <span id="timer">00:00</span>
+      </div>
+      <div class="progress"><div id="quizBar"></div></div>
+      <article class="question-card">
+        <div class="question-meta">
+          <span id="questionDomain" class="tag"></span>
+          <span id="questionType" class="tag subtle"></span>
+        </div>
+        <h2 id="questionText"></h2>
+        <div id="options"></div>
+        <div class="quiz-actions">
+          <button id="prevQuestion" class="secondary">Anterior</button>
+          <button id="nextQuestion" class="secondary">Siguiente</button>
+          <button id="finishQuiz" class="primary hidden">Finalizar</button>
+        </div>
+      </article>
+    </div>
+
+    <div id="results" class="hidden"></div>
+  </section>
+
+  <section id="glosario" class="view">
+    <span class="pill">Repaso rápido</span>
+    <h1>Glosario esencial</h1>
+    <div class="search-box">
+      <input id="glossarySearch" type="search" placeholder="Buscar VPC, IAM, BigQuery..." />
+    </div>
+    <div id="glossaryGrid" class="glossary-grid"></div>
+  </section>
+</main>
+
+<footer>
+  Material de estudio no oficial. Verifica siempre la guía de examen y documentación oficial de Google Cloud antes de presentar.
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
